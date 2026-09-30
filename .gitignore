@@ -1,0 +1,8 @@
+# Artefatos gerados pelo Maven
+/target/
+
+# Configurações locais do VS Code
+/.vscode/
+
+# Arquivos temporários e logs
+*.log
