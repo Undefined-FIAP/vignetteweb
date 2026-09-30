@@ -4,5 +4,8 @@
 # Configurações locais do VS Code
 /.vscode/
 
+# Configurações locais da IDE
+/.idea/
+
 # Arquivos temporários e logs
 *.log
