@@ -3,7 +3,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Registro - Vignette</title>
+    <title>Registro - Vignette </title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>

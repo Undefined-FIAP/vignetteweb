@@ -8,7 +8,7 @@
 </head>
 <body>
     <header>
-        <div class="logo serif">Vignette</div>
+        <div class="logo serif">Vignette </div>
         <nav>
             <span class="active">Coleções</span>
         </nav>

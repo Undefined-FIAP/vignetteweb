@@ -9,7 +9,7 @@
 <body>
     <div class="auth-wrapper">
         <div class="auth-container">
-            <h1 class="auth-logo serif">Vignette</h1>
+            <h1 class="auth-logo serif">Vignette </h1>
             <p class="auth-subtitle">Boas histórias começam<br>com uma taça.</p>
             
             <div class="auth-card">
