@@ -11,8 +11,6 @@
         <div class="logo serif">Vignette</div>
         <nav>
             <span class="active">Coleções</span>
-            <span>Entrar</span>
-            <span>Criar conta</span>
         </nav>
         <div class="cart" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
