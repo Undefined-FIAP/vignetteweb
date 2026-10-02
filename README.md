@@ -20,5 +20,7 @@ Na primeira execução, o Maven baixa as dependências. Quando aparecer a mensag
 - Home: http://localhost:8080/
 - Login: http://localhost:8080/login.jsp
 - Registro: http://localhost:8080/registro.jsp
+- Adega: http://localhost:8080/adega.jsp
+- Comunidade: http://localhost:8080/comunidade.jsp
 
-A partir da home, os links **Entrar** e **Criar conta** também levam às páginas correspondentes. Para parar o servidor, pressione `Ctrl+C` no terminal.
+A navegação superior conecta Coleções, Comunidade e Adega. O link **Entrar** leva ao login, onde está a opção para criar uma conta. Para parar o servidor, pressione `Ctrl+C` no terminal.
