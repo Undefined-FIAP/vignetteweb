@@ -47,7 +47,7 @@
                 <p class="price">$145.00</p>
                 <button class="btn-primary">Adicionar ao Carrinho</button>
             </div>
-            
+
             <!-- Produto 2 -->
             <div class="product-card">
                 <img src="https://images.unsplash.com/photo-1585553616435-2dc0a54e271d?w=300&q=80" alt="Vinho 2">
