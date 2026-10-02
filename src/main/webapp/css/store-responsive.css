@@ -1,0 +1,5 @@
+@media (max-width: 760px) {
+    .featured-grid .product-card:last-child {
+        display: block;
+    }
+}
