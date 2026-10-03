@@ -9,29 +9,32 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Local-only provider used until Cognito is configured.
- * It keeps the application runnable without AWS credentials.
+ * Simple in-memory provider for APP_MODE=mock.
  */
 public class LocalAuthProvider implements AuthProvider {
     private final Map<String, LocalUser> users = new ConcurrentHashMap<String, LocalUser>();
 
     @Override
-    public void register(String name, String email, String password) {
+    public void register(String email, String password) {
         String normalizedEmail = email.toLowerCase();
         if (users.putIfAbsent(normalizedEmail,
-                new LocalUser(name, hash(password))) != null) {
+                new LocalUser(hash(password))) != null) {
             throw new AuthException("Este e-mail já está cadastrado.");
         }
     }
 
     @Override
-    public AuthResult login(String email, String password) {
+    public void confirm(String email, String code) {
+        // Mock accounts are active immediately.
+    }
+
+    @Override
+    public void login(String email, String password) {
         String normalizedEmail = email.toLowerCase();
         LocalUser user = users.get(normalizedEmail);
         if (user == null || !user.passwordHash.equals(hash(password))) {
             throw new AuthException("E-mail ou senha inválidos.");
         }
-        return new AuthResult(normalizedEmail, "local-session");
     }
 
     private String hash(String value) {
@@ -49,11 +52,9 @@ public class LocalAuthProvider implements AuthProvider {
     }
 
     private static class LocalUser {
-        private final String name;
         private final String passwordHash;
 
-        private LocalUser(String name, String passwordHash) {
-            this.name = name;
+        private LocalUser(String passwordHash) {
             this.passwordHash = passwordHash;
         }
     }

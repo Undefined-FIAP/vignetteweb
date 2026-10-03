@@ -8,7 +8,7 @@
 </head>
 <body class="auth-page">
     <header class="site-header">
-        <a class="logo serif" href="home.jsp">Vignette</a>
+        <a class="logo serif" href="<%= request.getContextPath() %>/home">Vignette</a>
     </header>
 
     <main class="auth-layout">
@@ -22,8 +22,8 @@
             <h2 class="serif">Crie sua conta</h2>
             <p class="form-intro">Comece sua jornada pelo mundo dos vinhos.</p>
 
-            <form action="MockServlet" method="post" class="auth-form">
-                <input type="hidden" name="action" value="registro">
+            <% if (request.getAttribute("errorMessage") != null) { %><p class="form-message" role="alert"><%= br.com.vignette.util.Html.escape(request.getAttribute("errorMessage").toString()) %></p><% } %>
+            <form action="<%= request.getContextPath() %>/register" method="post" class="auth-form">
                 <label class="field-label" for="nome">Nome</label>
                 <input class="text-field" id="nome" type="text" name="nome" placeholder="Seu nome" autocomplete="name" required>
 

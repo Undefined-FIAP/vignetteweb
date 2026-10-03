@@ -10,15 +10,15 @@
 </head>
 <body class="community-page">
 	<header class="site-header store-header">
-		<a class="logo serif" href="home.jsp">Vignette</a>
+		<a class="logo serif" href="home">Vignette</a>
 		<nav class="main-nav" aria-label="Navegação principal">
-			<a href="home.jsp#colecoes">Coleções</a>
+			<a href="home#colecoes">Coleções</a>
 			<a class="active" href="comunidade.jsp">Comunidade</a>
 			<a href="adega.jsp">Adega</a>
 		</nav>
 		<div class="header-actions" style="display: flex; align-items: center; gap: 12px; flex: 0 0 auto;">
-			<a class="header-login" href="login.jsp">Entrar</a>
-			<a class="cart-button" href="home.jsp#colecoes" aria-label="Carrinho" title="Carrinho">
+			<% if (session.getAttribute("userEmail") != null) { %><form action="logout" method="post"><button class="header-login" style="background:transparent;cursor:pointer;font-family:inherit" type="submit">Sair</button></form><% } else { %><a class="header-login" href="login.jsp">Entrar</a><% } %>
+			<a class="cart-button" href="home#colecoes" aria-label="Carrinho" title="Carrinho">
 				<img src="img/Icon.png" alt="">
 			</a>
 		</div>
@@ -92,7 +92,7 @@
 	</main>
 
 	<footer class="site-footer store-footer">
-		<a class="logo serif" href="home.jsp">Vignette</a>
+		<a class="logo serif" href="home">Vignette</a>
 		<nav class="footer-links" aria-label="Links institucionais">
 			<a href="comunidade.jsp">Nossa herança</a><a href="#eventos">Salas de Degustação</a>
 			<a href="#eventos">Política de Envio</a><a href="#eventos">Privacidade</a><a href="#eventos">Termos</a>

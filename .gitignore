@@ -1,5 +1,6 @@
 # Artefatos gerados pelo Maven
 /target/
+/.m2/
 
 # Configurações locais do VS Code
 /.vscode/

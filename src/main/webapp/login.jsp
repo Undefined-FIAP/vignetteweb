@@ -8,7 +8,7 @@
 </head>
 <body class="auth-page">
     <header class="site-header">
-        <a class="logo serif" href="home.jsp">Vignette</a>
+        <a class="logo serif" href="<%= request.getContextPath() %>/home">Vignette</a>
     </header>
 
     <main class="auth-layout">
@@ -22,8 +22,10 @@
             <h2 class="serif">Entre na sua conta</h2>
             <p class="form-intro">Acesse sua seleção e descubra seu próximo rótulo favorito.</p>
 
-            <form action="MockServlet" method="post" class="auth-form">
-                <input type="hidden" name="action" value="login">
+            <% if (request.getAttribute("errorMessage") != null) { %><p class="form-message" role="alert"><%= br.com.vignette.util.Html.escape(request.getAttribute("errorMessage").toString()) %></p><% } %>
+            <% if (request.getParameter("confirmed") != null) { %><p class="form-message">Conta confirmada. Entre com sua senha.</p><% } %>
+            <% if (request.getParameter("registered") != null) { %><p class="form-message">Conta criada. Entre com sua senha.</p><% } %>
+            <form action="<%= request.getContextPath() %>/login" method="post" class="auth-form">
                 <label class="field-label" for="email">E-mail</label>
                 <input class="text-field" id="email" type="email" name="email" placeholder="voce@email.com" autocomplete="email" required>
 
@@ -34,6 +36,7 @@
             </form>
 
             <p class="auth-switch">Ainda não tem uma conta? <a href="registro.jsp">Criar conta</a></p>
+            <p class="auth-switch">Recebeu um código? <a href="confirm.jsp">Confirmar e-mail</a></p>
         </section>
     </main>
 </body>
