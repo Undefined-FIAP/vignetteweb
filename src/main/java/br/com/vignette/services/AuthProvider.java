@@ -1,7 +1,7 @@
 package br.com.vignette.services;
 
 public interface AuthProvider {
-    void register(String email, String password);
+    boolean register(String email, String password);
 
     void confirm(String email, String code);
 

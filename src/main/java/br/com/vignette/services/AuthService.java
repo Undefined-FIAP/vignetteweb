@@ -20,8 +20,8 @@ public class AuthService {
         this.provider = provider;
     }
 
-    public void register(String email, String password) {
-        provider.register(email, password);
+    public boolean register(String email, String password) {
+        return provider.register(email, password);
     }
 
     public void login(String email, String password) {

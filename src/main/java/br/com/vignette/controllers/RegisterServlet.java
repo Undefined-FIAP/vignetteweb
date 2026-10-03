@@ -4,7 +4,6 @@ import br.com.vignette.services.AuthService;
 import br.com.vignette.services.auth.AuthException;
 import br.com.vignette.validation.InputValidator;
 import br.com.vignette.validation.ValidationException;
-import br.com.vignette.config.AppConfig;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
@@ -26,8 +25,8 @@ public class RegisterServlet extends HttpServlet {
         try {
             String email = InputValidator.email(request.getParameter("email"));
             String password = InputValidator.password(request.getParameter("senha"));
-            authService.register(email, password);
-            if (AppConfig.isAws()) {
+            boolean confirmed = authService.register(email, password);
+            if (!confirmed) {
                 response.sendRedirect(request.getContextPath() + "/confirm.jsp?email="
                         + URLEncoder.encode(email, StandardCharsets.UTF_8.name()));
             } else {

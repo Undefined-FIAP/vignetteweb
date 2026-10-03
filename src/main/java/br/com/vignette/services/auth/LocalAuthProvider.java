@@ -15,12 +15,13 @@ public class LocalAuthProvider implements AuthProvider {
     private final Map<String, LocalUser> users = new ConcurrentHashMap<String, LocalUser>();
 
     @Override
-    public void register(String email, String password) {
+    public boolean register(String email, String password) {
         String normalizedEmail = email.toLowerCase();
         if (users.putIfAbsent(normalizedEmail,
                 new LocalUser(hash(password))) != null) {
             throw new AuthException("Este e-mail já está cadastrado.");
         }
+        return true;
     }
 
     @Override

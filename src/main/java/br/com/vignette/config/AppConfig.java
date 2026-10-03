@@ -5,7 +5,10 @@ public final class AppConfig {
 
     public static boolean isAws() {
         String mode = System.getenv("APP_MODE");
-        if (mode == null || mode.trim().isEmpty() || "mock".equalsIgnoreCase(mode.trim())) return false;
+        if (mode == null || mode.trim().isEmpty()) {
+            throw new IllegalStateException("Configure APP_MODE=aws ou APP_MODE=mock. Inicie com run-local.ps1 para carregar o .env.");
+        }
+        if ("mock".equalsIgnoreCase(mode.trim())) return false;
         if ("aws".equalsIgnoreCase(mode.trim())) return true;
         throw new IllegalStateException("APP_MODE deve ser mock ou aws.");
     }
