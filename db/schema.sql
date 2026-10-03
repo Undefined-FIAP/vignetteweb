@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS wines (
     grape VARCHAR(100) NOT NULL,
     vintage INTEGER NOT NULL,
     price NUMERIC(10, 2) NOT NULL CHECK (price >= 0),
-    image_key VARCHAR(500),
+    image_url VARCHAR(1000),
     tags VARCHAR(250) NOT NULL DEFAULT '',
     active BOOLEAN NOT NULL DEFAULT TRUE
 );
