@@ -13,7 +13,6 @@ import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.HashMap;
-import java.util.Locale;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -39,50 +38,37 @@ public class CognitoAuthProvider implements AuthProvider {
         } catch (UsernameExistsException exception) {
             throw new AuthException("Este e-mail já está cadastrado.");
         } catch (InvalidPasswordException exception) {
-            throw new AuthException("A senha não atende às regras configuradas no Cognito.");
+            throw new AuthException("A senha não atende aos requisitos de segurança. Tente uma senha diferente.");
         } catch (CognitoIdentityProviderException exception) {
-            String code = exception.awsErrorDetails() == null
-                    ? exception.getClass().getSimpleName() : exception.awsErrorDetails().errorCode();
-            LOGGER.log(Level.WARNING, "Falha no cadastro Cognito: code={0}, status={1}, requestId={2}",
-                    new Object[] {code, exception.statusCode(), exception.requestId()});
-            throw new AuthException(registrationErrorMessage(code, exception));
+            logFailure("cadastro", exception);
+            throw new AuthException(registrationErrorMessage(errorCode(exception)));
         } catch (SdkClientException exception) {
-            throw new AuthException("Não foi possível conectar ao Cognito. Tente novamente.");
+            LOGGER.log(Level.WARNING, "Falha de conexão no cadastro", exception);
+            throw new AuthException("Não foi possível concluir o cadastro agora. Tente novamente mais tarde.");
         }
     }
 
-    private String registrationErrorMessage(String code, CognitoIdentityProviderException exception) {
-        if ("NotAuthorizedException".equals(code)) {
-            String detail = exception.awsErrorDetails() == null ? "" : exception.awsErrorDetails().errorMessage();
-            String normalizedDetail = detail == null ? "" : detail.toLowerCase(Locale.ROOT);
-            if (normalizedDetail.contains("signup is not permitted")) {
-                return "O grupo de usuários não permite cadastro pelos próprios usuários. Habilite a inscrição automática no Cognito.";
-            }
-            if (normalizedDetail.contains("secret hash")) {
-                return "O Cognito rejeitou o segredo do cliente. Confira se COGNITO_APP_CLIENT_ID e COGNITO_APP_CLIENT_SECRET pertencem ao mesmo cliente.";
-            }
-            return "Cadastro não autorizado pelo Cognito. Confira se a inscrição pelos próprios usuários está habilitada e se o ID e o segredo pertencem ao mesmo cliente.";
-        }
-        if ("ResourceNotFoundException".equals(code)) {
-            return "Cliente Cognito não encontrado na região configurada. Confira AWS_REGION e COGNITO_APP_CLIENT_ID.";
-        }
+    private String registrationErrorMessage(String code) {
         if ("InvalidParameterException".equals(code)) {
-            return "O Cognito rejeitou os dados ou a configuração do cadastro. Confira os atributos obrigatórios e as opções de login do grupo de usuários.";
+            return "Confira os dados informados e tente novamente.";
         }
         if ("CodeDeliveryFailureException".equals(code)) {
-            return "O Cognito não conseguiu enviar o código de confirmação. Confira a configuração de e-mail do grupo de usuários.";
-        }
-        if ("InvalidLambdaResponseException".equals(code) || "UnexpectedLambdaException".equals(code)
-                || "UserLambdaValidationException".equals(code)) {
-            return "Um gatilho Lambda do Cognito impediu o cadastro. Confira os gatilhos do grupo de usuários.";
-        }
-        if ("ForbiddenException".equals(code)) {
-            return "O cadastro foi bloqueado pela proteção do Cognito. Confira as regras do AWS WAF.";
+            return "Não foi possível enviar o código de confirmação. Tente novamente mais tarde.";
         }
         if ("LimitExceededException".equals(code) || "TooManyRequestsException".equals(code)) {
             return "Muitas tentativas de cadastro. Aguarde um pouco e tente novamente.";
         }
-        return "Não foi possível criar a conta no Cognito (" + code + "). Informe esse código ao administrador.";
+        return "Não foi possível concluir o cadastro agora. Tente novamente mais tarde.";
+    }
+
+    private String errorCode(CognitoIdentityProviderException exception) {
+        return exception.awsErrorDetails() == null
+                ? exception.getClass().getSimpleName() : exception.awsErrorDetails().errorCode();
+    }
+
+    private void logFailure(String operation, CognitoIdentityProviderException exception) {
+        LOGGER.log(Level.WARNING, "Falha no {0}: code={1}, status={2}, requestId={3}",
+                new Object[] {operation, errorCode(exception), exception.statusCode(), exception.requestId()});
     }
 
     @Override
@@ -94,9 +80,11 @@ public class CognitoAuthProvider implements AuthProvider {
         } catch (CodeMismatchException | ExpiredCodeException exception) {
             throw new AuthException("Código inválido ou expirado.");
         } catch (CognitoIdentityProviderException exception) {
-            throw new AuthException("Não foi possível confirmar a conta no Cognito.");
+            logFailure("confirmação", exception);
+            throw new AuthException("Não foi possível confirmar a conta agora. Tente novamente mais tarde.");
         } catch (SdkClientException exception) {
-            throw new AuthException("Não foi possível conectar ao Cognito. Tente novamente.");
+            LOGGER.log(Level.WARNING, "Falha de conexão na confirmação", exception);
+            throw new AuthException("Não foi possível confirmar a conta agora. Tente novamente mais tarde.");
         }
     }
 
@@ -111,16 +99,18 @@ public class CognitoAuthProvider implements AuthProvider {
                     .clientId(clientId).authFlow(AuthFlowType.USER_PASSWORD_AUTH)
                     .authParameters(params).build());
             if (response.authenticationResult() == null || response.authenticationResult().accessToken() == null) {
-                throw new AuthException("O Cognito solicitou uma etapa adicional de autenticação. Ajuste o grupo de usuários para login com senha sem MFA.");
+                throw new AuthException("Não foi possível concluir o acesso agora. Tente novamente mais tarde.");
             }
         } catch (UserNotConfirmedException exception) {
             throw new AuthException("Confirme seu e-mail antes de entrar.");
         } catch (NotAuthorizedException | UserNotFoundException exception) {
             throw new AuthException("E-mail ou senha inválidos.");
         } catch (CognitoIdentityProviderException exception) {
-            throw new AuthException("Não foi possível entrar pelo Cognito. Confira a configuração do cliente da aplicação.");
+            logFailure("login", exception);
+            throw new AuthException("Não foi possível entrar agora. Tente novamente mais tarde.");
         } catch (SdkClientException exception) {
-            throw new AuthException("Não foi possível conectar ao Cognito. Tente novamente.");
+            LOGGER.log(Level.WARNING, "Falha de conexão no login", exception);
+            throw new AuthException("Não foi possível entrar agora. Tente novamente mais tarde.");
         }
     }
 

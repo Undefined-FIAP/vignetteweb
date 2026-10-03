@@ -31,7 +31,7 @@ public class HomeServlet extends HttpServlet {
         } catch (IllegalStateException exception) {
             getServletContext().log("Falha ao carregar catálogo", exception);
             response.sendError(HttpServletResponse.SC_SERVICE_UNAVAILABLE,
-                    "Catálogo indisponível. Confira a configuração do RDS.");
+                    "O catálogo está temporariamente indisponível.");
         }
     }
 }

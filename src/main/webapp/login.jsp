@@ -3,8 +3,10 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Entrar - Vignette</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
 </head>
 <body class="auth-page">
     <header class="site-header">
@@ -22,12 +24,12 @@
             <h2 class="serif">Entre na sua conta</h2>
             <p class="form-intro">Acesse sua seleção e descubra seu próximo rótulo favorito.</p>
 
-            <% if (request.getAttribute("errorMessage") != null) { %><p class="form-message" role="alert"><%= br.com.vignette.util.Html.escape(request.getAttribute("errorMessage").toString()) %></p><% } %>
-            <% if (request.getParameter("confirmed") != null) { %><p class="form-message">Conta confirmada. Entre com sua senha.</p><% } %>
-            <% if (request.getParameter("registered") != null) { %><p class="form-message">Conta criada. Entre com sua senha.</p><% } %>
+            <% if (request.getAttribute("errorMessage") != null) { %><div class="form-message form-message-error" role="alert"><strong>Não foi possível entrar</strong><span><%= br.com.vignette.util.Html.escape(request.getAttribute("errorMessage").toString()) %></span></div><% } %>
+            <% if (request.getParameter("confirmed") != null) { %><div class="form-message form-message-success" role="status"><strong>E-mail confirmado!</strong><span>Sua conta está pronta. Entre com sua senha.</span></div><% } %>
+            <% if (request.getParameter("registered") != null) { %><div class="form-message form-message-success" role="status"><strong>Conta criada!</strong><span>Agora entre com seu e-mail e senha.</span></div><% } %>
             <form action="<%= request.getContextPath() %>/login" method="post" class="auth-form">
                 <label class="field-label" for="email">E-mail</label>
-                <input class="text-field" id="email" type="email" name="email" placeholder="voce@email.com" autocomplete="email" required>
+                <input class="text-field" id="email" type="email" name="email" placeholder="voce@email.com" value="<%= br.com.vignette.util.Html.escape(request.getParameter("email")) %>" autocomplete="email" required>
 
                 <label class="field-label" for="senha">Senha</label>
                 <input class="text-field" id="senha" type="password" name="senha" placeholder="Sua senha" autocomplete="current-password" required>

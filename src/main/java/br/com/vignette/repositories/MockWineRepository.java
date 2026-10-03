@@ -11,13 +11,13 @@ public class MockWineRepository implements WineRepository {
         return Arrays.asList(
                 new Wine(1L, "Château Luminaire", "Vinho encorpado com notas de carvalho",
                         "Cabernet Sauvignon", 2018, new BigDecimal("145.00"),
-                        "https://images.unsplash.com/photo-1584916201218-f4242ceb4809?w=300&q=80", "Tânico, Carvalho"),
+                        "img/figma/home-wine-1.png", "Tânico, Carvalho"),
                 new Wine(2L, "Domaine de l'Aube", "Vinho branco fresco e cítrico",
                         "Chardonnay", 2021, new BigDecimal("95.00"),
-                        "https://images.unsplash.com/photo-1585553616435-2dc0a54e271d?w=300&q=80", "Fresco, Cítrico"),
+                        "img/figma/home-wine-2.png", "Fresco, Cítrico"),
                 new Wine(3L, "Reserva Nostalgia", "Vinho elegante com perfil frutado",
                         "Pinot Noir", 2019, new BigDecimal("180.00"),
-                        "https://images.unsplash.com/photo-1569919659476-f0852f6834b7?w=300&q=80", "Terroso, Frutado")
+                        "img/figma/home-wine-3.png", "Terroso, Frutado")
         );
     }
 }

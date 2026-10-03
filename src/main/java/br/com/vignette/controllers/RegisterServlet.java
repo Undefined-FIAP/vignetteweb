@@ -27,7 +27,7 @@ public class RegisterServlet extends HttpServlet {
             String password = InputValidator.password(request.getParameter("senha"));
             boolean confirmed = authService.register(email, password);
             if (!confirmed) {
-                response.sendRedirect(request.getContextPath() + "/confirm.jsp?email="
+                response.sendRedirect(request.getContextPath() + "/confirm.jsp?from=register&email="
                         + URLEncoder.encode(email, StandardCharsets.UTF_8.name()));
             } else {
                 response.sendRedirect(request.getContextPath() + "/login.jsp?registered=true");

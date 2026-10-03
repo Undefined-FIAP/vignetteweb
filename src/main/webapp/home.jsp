@@ -10,53 +10,13 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/store.css">
     <link rel="stylesheet" href="css/store-responsive.css">
-    <style>
-        button.header-login { background: transparent; cursor: pointer; font-family: inherit; }
-        .home-hero-original {
-            min-height: 0;
-            height: 400px;
-            margin: 0 50px;
-            padding: 0 50px;
-            background-position: center;
-        }
-
-        .home-hero-original h1 {
-            max-width: 500px;
-            margin-bottom: 20px;
-            font-size: 3.5rem;
-            line-height: normal;
-        }
-
-        @media (max-width: 760px) {
-            .home-hero-original {
-                height: 340px;
-                margin: 0 24px;
-                padding: 0 28px;
-            }
-
-            .home-hero-original h1 {
-                font-size: 2.5rem;
-            }
-        }
-
-        @media (max-width: 520px) {
-            .home-hero-original {
-                height: 300px;
-                margin: 0 16px;
-                padding: 0 20px;
-            }
-
-            .home-hero-original h1 {
-                font-size: 2rem;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/theme.css">
 </head>
 <body class="store-page">
     <header class="site-header store-header">
         <a class="logo serif" href="<%= request.getContextPath() %>/home">Vignette</a>
         <nav class="main-nav" aria-label="Navegação principal">
-            <a class="active" href="<%= request.getContextPath() %>/home#colecoes">Coleções</a>
+            <a class="active" href="<%= request.getContextPath() %>/home">Coleções</a>
             <a href="comunidade.jsp">Comunidade</a>
             <a href="adega.jsp">Adega</a>
         </nav>
@@ -69,14 +29,14 @@
     </header>
 
     <main>
-        <section class="hero home-hero-original">
+        <section class="hero home-hero">
             <h1 class="serif">Descubra sua Safra Perfeita</h1>
             <form class="search-field" action="<%= request.getContextPath() %>/home" method="get">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
                     <circle cx="11" cy="11" r="7" />
                     <path d="m16 16 4 4" />
                 </svg>
-                <input type="search" name="busca" value="<%= Html.escape(request.getParameter("busca")) %>" placeholder="Buscar vinhos" aria-label="Pesquisar vinhos">
+                <input type="search" name="busca" value="<%= Html.escape(request.getParameter("busca")) %>" placeholder="Pergunte qualquer coisa:" aria-label="Pesquisar vinhos">
             </form>
         </section>
 
@@ -118,13 +78,17 @@
     <footer class="site-footer store-footer">
         <a class="logo serif" href="<%= request.getContextPath() %>/home">Vignette</a>
         <nav class="footer-links" aria-label="Links institucionais">
-            <a href="comunidade.jsp">Nossa herança</a>
-            <a href="comunidade.jsp#eventos">Salas de degustação</a>
-            <a href="#colecoes">Política de envio</a>
+            <a href="comunidade.jsp">Nossa Herança</a>
+            <a href="comunidade.jsp#eventos">Salas de Degustação</a>
+            <a href="#colecoes">Política de Envio</a>
             <a href="#colecoes">Privacidade</a>
             <a href="#colecoes">Termos</a>
         </nav>
-        <small>© 2026 Vignette Vinicultura. Todos os direitos reservados.</small>
+        <div class="footer-social" aria-label="Redes sociais">
+            <span><img src="img/figma/footer-public.svg" alt=""></span>
+            <span><img src="img/figma/footer-share.svg" alt=""></span>
+        </div>
+        <small>© 2026 Vignette Viticulture. Todos os direitos reservados.</small>
     </footer>
 </body>
 </html>
