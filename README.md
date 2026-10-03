@@ -1,51 +1,99 @@
 # Vignette
 
-Aplicação Java com Servlet e JSP, empacotada como WAR. O Jetty Maven Plugin executa o projeto localmente. Há dois modos:
+**Site:** [vignette.company](https://vignette.company)
 
-| Modo | Cadastro e login | Catálogo da Home | Imagens dos vinhos |
-| --- | --- | --- | --- |
-| `mock` | Em memória; contas somem ao reiniciar | Três vinhos de exemplo | Arquivos locais |
-| `aws` | Amazon Cognito User Pool | PostgreSQL no Amazon RDS | URLs HTTPS gravadas no banco, carregadas pelo navegador |
+Aplicação Java com Servlet e JSP, empacotada como WAR. Para desenvolvimento local, o projeto usa o Jetty Maven Plugin.
 
-Adega, Comunidade, carrinho e parte do conteúdo visual são demonstrações estáticas. O campo **Nome** do cadastro ainda não é enviado ao Cognito. A busca da Home também não filtra o catálogo.
+## Comece por aqui
 
-## Requisitos e execução local
+Você precisa de **JDK 11 ou superior** e **Maven 3** no `PATH`. Confira com `java -version` e `mvn -version`. O projeto compila para Java 8, mas a execução com as dependências atuais requer JDK 11+.
 
-- JDK **11 ou superior** e Maven 3 no `PATH` (`java -version` e `mvn -version`). O projeto compila para Java 8, mas a execução com as dependências atuais deve usar JDK 11+.
-- Acesso à rede na primeira compilação para baixar dependências Maven. O modo `aws` também precisa alcançar Cognito e o endpoint privado ou público do RDS, conforme a rede configurada.
+O modo `mock` já vem selecionado em `.env.example` e permite experimentar cadastro e login sem uma conta AWS.
 
-Copie `.env.example` para `.env`. Ele começa em `APP_MODE=mock`, suficiente para experimentar o fluxo sem uma conta AWS. Não versione o `.env`: ele pode conter senha do banco e segredo do cliente Cognito.
-
-**Windows (PowerShell):**
+### Windows (PowerShell)
 
 ```powershell
 Copy-Item .env.example .env
 .\run-local.ps1
 ```
 
-**macOS/Linux (shell POSIX):**
+### macOS/Linux
 
 ```sh
 cp .env.example .env
 sh ./run-local.sh
 ```
 
-Abra <http://localhost:8080/>. Cadastre uma conta e faça login. Em `mock`, a conta fica apenas na memória. Pare o Jetty com `Ctrl+C`. Os scripts carregam `.env` apenas no processo iniciado e chamam `mvn jetty:run`; após mudar o arquivo, reinicie o servidor. O script PowerShell é um atalho de desenvolvimento para Windows ou ambientes com PowerShell instalado. O script `.sh` cobre macOS/Linux. Ambos exigem Maven instalado; [Maven Wrapper](https://maven.apache.org/tools/wrapper/) seria o próximo passo caso o projeto queira fixar e baixar automaticamente uma versão do Maven.
+Abra <http://localhost:8080/>, cadastre uma conta e faça login. Para parar o Jetty, pressione `Ctrl+C`.
 
-O formato aceito pelos scripts é uma variável por linha, `NOME=valor`, sem aspas, comandos de shell ou espaços em torno do nome. Linhas vazias e linhas começando com `#` são ignoradas. Um `=` adicional faz parte do valor. Se executar `mvn jetty:run` diretamente ou iniciar pela IDE, configure as variáveis no ambiente do processo: Java e Maven não leem `.env` automaticamente. `APP_MODE` é obrigatório e não há troca automática de `aws` para `mock` quando um serviço falha.
+> **Dica:** os scripts carregam o `.env` ao iniciar o processo e executam `mvn jetty:run`. Reinicie o servidor após alterar o arquivo. Na primeira execução, o Maven precisa de acesso à rede para baixar as dependências.
 
-## Conexão AWS
+## Modos da aplicação
 
-Configure `APP_MODE=aws` no `.env` e preencha `AWS_REGION`, `COGNITO_APP_CLIENT_ID`, `COGNITO_APP_CLIENT_SECRET`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD`. O cliente Cognito precisa permitir autocadastro e o fluxo `USER_PASSWORD_AUTH`; o usuário precisa poder confirmar o cadastro por e-mail. O segredo do cliente permanece no servidor. A conexão com o RDS usa usuário e senha PostgreSQL, não credenciais AWS.
+| Modo | Cadastro e login | Catálogo da Home | Imagens dos vinhos |
+| --- | --- | --- | --- |
+| `mock` | Em memória; contas somem ao reiniciar | Três vinhos de exemplo | Arquivos locais |
+| `aws` | Amazon Cognito User Pool | PostgreSQL no Amazon RDS | URLs HTTPS gravadas no banco, carregadas pelo navegador |
 
-Execute `db/schema.sql` **uma vez** no banco escolhido. Para um banco com a tabela `wines` já existente, execute `db/link-images.sql` para adicionar `image_url` e preencher as URLs dos três exemplos. Em banco novo, execute `schema.sql` e depois `link-images.sql`. O arquivo `link-images.sql` contém URLs de um bucket específico; troque-as pelas URLs HTTPS dos objetos da sua conta antes de executá-lo. O app não envia arquivos ao S3: ele apenas apresenta as URLs gravadas em `wines.image_url`.
+`APP_MODE` é obrigatório. Se um serviço AWS falhar, a aplicação não muda automaticamente para `mock`.
 
-Com `DB_SSL_ROOT_CERT` preenchido com o caminho absoluto do bundle CA do RDS, o JDBC usa `sslmode=verify-full` e valida certificado e hostname. Sem esse arquivo, usa `sslmode=require`, que cifra a conexão mas não valida a identidade do servidor. Para uma conexão AWS fora de ambiente de teste, configure o certificado. O `DB_HOST` deve ser o endpoint DNS do RDS correspondente ao certificado.
+## Configure o `.env`
 
-## Verificação
+Copie `.env.example` para `.env` antes de iniciar a aplicação. Este exemplo mostra as variáveis disponíveis:
+
+```dotenv
+APP_MODE=mock
+AWS_REGION=sa-east-1
+COGNITO_APP_CLIENT_ID=
+COGNITO_APP_CLIENT_SECRET=
+
+DB_HOST=
+DB_PORT=5432
+DB_NAME=vignette
+DB_USER=
+DB_PASSWORD=
+DB_SSL_ROOT_CERT=
+```
+
+- Para testar localmente, mantenha `APP_MODE=mock`; as demais credenciais podem ficar vazias.
+- Para usar AWS, mude para `APP_MODE=aws` e preencha `AWS_REGION`, `COGNITO_APP_CLIENT_ID`, `COGNITO_APP_CLIENT_SECRET`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD`.
+- Não versione o `.env`: ele pode conter a senha do banco e o segredo do cliente Cognito.
+
+Use uma variável por linha no formato `NOME=valor`, sem aspas, comandos de shell ou espaços em torno do nome. Linhas vazias e linhas iniciadas por `#` são ignoradas; outros sinais de `=` fazem parte do valor.
+
+Se iniciar com `mvn jetty:run` diretamente ou pela IDE, configure as variáveis no ambiente do processo. Java e Maven não leem `.env` automaticamente.
+
+## Use os serviços AWS
+
+### 1. Configure Cognito e RDS
+
+- O cliente Cognito precisa permitir autocadastro e o fluxo `USER_PASSWORD_AUTH`. O usuário deve poder confirmar o cadastro por e-mail. O segredo do cliente permanece no servidor.
+- O RDS precisa estar acessível pela rede em que a aplicação roda. A conexão PostgreSQL usa `DB_USER` e `DB_PASSWORD`, não credenciais AWS.
+
+### 2. Prepare o banco e as imagens
+
+1. Execute `db/schema.sql` **uma vez** no banco escolhido.
+2. Em um banco novo, execute `db/link-images.sql` depois de `db/schema.sql`. Se a tabela `wines` já existir, execute `db/link-images.sql` para adicionar `image_url` e preencher as URLs dos três exemplos.
+3. Antes de executar `db/link-images.sql`, substitua as URLs do bucket de exemplo pelas URLs HTTPS dos objetos da sua conta.
+
+A aplicação não envia arquivos ao S3: ela apenas mostra as URLs armazenadas em `wines.image_url`.
+
+### 3. Valide a conexão TLS
+
+Defina `DB_SSL_ROOT_CERT` com o caminho absoluto do bundle CA do RDS. Assim, o JDBC usa `sslmode=verify-full` e valida o certificado e o hostname. Use em `DB_HOST` o endpoint DNS do RDS correspondente ao certificado.
+
+Sem esse arquivo, o JDBC usa `sslmode=require`: a conexão é cifrada, mas a identidade do servidor não é validada. Configure o certificado para conexões AWS fora de ambiente de teste.
+
+## Gere o WAR
 
 ```sh
 mvn package
 ```
 
-O comando gera `target/vignetteweb.war`. O WAR usa `javax.servlet` 3.1; para implantá-lo fora do Jetty Maven Plugin, escolha um contêiner compatível com `javax.servlet` e forneça as mesmas variáveis de ambiente. `jetty:run` é o fluxo de desenvolvimento, não um procedimento de implantação cloud.
+O arquivo gerado fica em `target/vignetteweb.war`. Para implantá-lo fora do Jetty Maven Plugin, use um contêiner compatível com `javax.servlet` 3.1 e forneça as mesmas variáveis de ambiente. `jetty:run` é o fluxo de desenvolvimento local.
+
+## Funcionalidades em demonstração
+
+- Adega, Comunidade, carrinho e parte do conteúdo visual são demonstrações estáticas.
+- O campo **Nome** do cadastro ainda não é enviado ao Cognito.
+- A busca da Home ainda não filtra o catálogo.
