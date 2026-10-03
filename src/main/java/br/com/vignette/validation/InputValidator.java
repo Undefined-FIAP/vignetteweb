@@ -25,14 +25,6 @@ public final class InputValidator {
         return email;
     }
 
-    public static String name(String value) {
-        String name = required(value, "Nome");
-        if (name.length() < 2 || name.length() > 100) {
-            throw new ValidationException("O nome deve ter entre 2 e 100 caracteres.");
-        }
-        return name;
-    }
-
     public static String password(String value) {
         if (value == null || value.length() < 8 || value.length() > 128) {
             throw new ValidationException("A senha deve ter entre 8 e 128 caracteres.");

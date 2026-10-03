@@ -1,5 +1,6 @@
 # Artefatos gerados pelo Maven
 /target/
+/.m2/
 
 # Configurações locais do VS Code
 /.vscode/
@@ -9,3 +10,8 @@
 
 # Arquivos temporários e logs
 *.log 
+
+# Configuracoes e segredos locais
+.env
+.env.*
+!.env.example

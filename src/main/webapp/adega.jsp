@@ -7,18 +7,19 @@
 	<title>Adega - Vignette</title>
 	<link rel="stylesheet" href="css/style.css">
 	<link rel="stylesheet" href="css/store.css">
+	<link rel="stylesheet" href="css/theme.css">
 </head>
 <body class="store-page">
 	<header class="site-header store-header">
-		<a class="logo serif" href="home.jsp">Vignette</a>
+		<a class="logo serif" href="home">Vignette</a>
 		<nav class="main-nav" aria-label="Navegação principal">
-			<a href="home.jsp#colecoes">Coleções</a>
+			<a href="home">Coleções</a>
 			<a href="comunidade.jsp">Comunidade</a>
 			<a class="active" href="adega.jsp">Adega</a>
 		</nav>
 		<div class="header-actions" style="display: flex; align-items: center; gap: 12px; flex: 0 0 auto;">
-			<a class="header-login" href="login.jsp">Entrar</a>
-			<a class="cart-button" href="home.jsp#colecoes" aria-label="Carrinho" title="Carrinho">
+			<% if (session.getAttribute("userEmail") != null) { %><form action="logout" method="post"><button class="header-login" type="submit">Sair</button></form><% } else { %><a class="header-login" href="login.jsp">Entrar</a><% } %>
+			<a class="cart-button" href="home#colecoes" aria-label="Carrinho" title="Carrinho">
 				<img src="img/Icon.png" alt="">
 			</a>
 		</div>
@@ -27,7 +28,7 @@
 	<main>
 		<section class="wine-detail">
 			<div class="wine-photo">
-				<img src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&w=1000&q=90" alt="Garrafa Domaine de la Lune Pinot Noir 2018">
+				<img src="img/figma/detail-bottle.png" alt="Garrafa Domaine de la Lune Pinot Noir 2018">
 			</div>
 			<div class="wine-information">
 				<p class="wine-origin">Grand Cru · Borgonha, França</p>
@@ -63,15 +64,15 @@
 			</div>
 			<div class="pairing-grid">
 				<article class="pairing-card">
-					<img src="https://images.unsplash.com/photo-1452195100486-9cc805987862?auto=format&fit=crop&w=850&q=85" alt="Seleção de queijos artesanais">
+					<img src="img/figma/pairing-cheese.png" alt="Seleção de queijos artesanais">
 					<h3 class="serif">Queijos Artesanais</h3>
 				</article>
 				<article class="pairing-card">
-					<img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=850&q=85" alt="Peito de pato assado servido com acompanhamentos">
+					<img src="img/figma/pairing-duck.png" alt="Peito de pato assado servido com acompanhamentos">
 					<h3 class="serif">Peito de Pato Assado</h3>
 				</article>
 				<article class="pairing-card">
-					<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=850&q=85" alt="Torta de chocolate">
+					<img src="img/figma/pairing-cake.png" alt="Torta de chocolate">
 					<h3 class="serif">Torta de Trufa de Chocolate</h3>
 				</article>
 			</div>
@@ -79,12 +80,16 @@
 	</main>
 
 	<footer class="site-footer store-footer">
-		<a class="logo serif" href="home.jsp">Vignette</a>
+		<a class="logo serif" href="home">Vignette</a>
 		<nav class="footer-links" aria-label="Links institucionais">
-			<a href="comunidade.jsp">Nossa herança</a><a href="comunidade.jsp#eventos">Salas de Degustação</a>
+			<a href="comunidade.jsp">Nossa Herança</a><a href="comunidade.jsp#eventos">Salas de Degustação</a>
 			<a href="#">Política de Envio</a><a href="#">Privacidade</a><a href="#">Termos</a>
 		</nav>
-		<small>© 2026 Vignette Vinicultura. Todos os direitos reservados.</small>
+		<div class="footer-social" aria-label="Redes sociais">
+			<span><img src="img/figma/footer-public.svg" alt=""></span>
+			<span><img src="img/figma/footer-share.svg" alt=""></span>
+		</div>
+		<small>© 2026 Vignette Viticulture. Todos os direitos reservados.</small>
 	</footer>
 </body>
 </html>

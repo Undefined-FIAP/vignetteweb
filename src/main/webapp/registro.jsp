@@ -3,12 +3,14 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Criar conta - Vignette</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
 </head>
 <body class="auth-page">
     <header class="site-header">
-        <a class="logo serif" href="home.jsp">Vignette</a>
+        <a class="logo serif" href="<%= request.getContextPath() %>/home">Vignette</a>
     </header>
 
     <main class="auth-layout">
@@ -22,13 +24,13 @@
             <h2 class="serif">Crie sua conta</h2>
             <p class="form-intro">Comece sua jornada pelo mundo dos vinhos.</p>
 
-            <form action="MockServlet" method="post" class="auth-form">
-                <input type="hidden" name="action" value="registro">
+            <% if (request.getAttribute("errorMessage") != null) { %><div class="form-message form-message-error" role="alert"><strong>Não foi possível criar a conta</strong><span><%= br.com.vignette.util.Html.escape(request.getAttribute("errorMessage").toString()) %></span></div><% } %>
+            <form action="<%= request.getContextPath() %>/register" method="post" class="auth-form">
                 <label class="field-label" for="nome">Nome</label>
-                <input class="text-field" id="nome" type="text" name="nome" placeholder="Seu nome" autocomplete="name" required>
+                <input class="text-field" id="nome" type="text" name="nome" placeholder="Seu nome" value="<%= br.com.vignette.util.Html.escape(request.getParameter("nome")) %>" autocomplete="name" required>
 
                 <label class="field-label" for="email">E-mail</label>
-                <input class="text-field" id="email" type="email" name="email" placeholder="voce@email.com" autocomplete="email" required>
+                <input class="text-field" id="email" type="email" name="email" placeholder="voce@email.com" value="<%= br.com.vignette.util.Html.escape(request.getParameter("email")) %>" autocomplete="email" required>
 
                 <label class="field-label" for="senha">Senha</label>
                 <input class="text-field" id="senha" type="password" name="senha" placeholder="Crie uma senha" autocomplete="new-password" required>

@@ -7,18 +7,19 @@
 	<title>Comunidade - Vignette</title>
 	<link rel="stylesheet" href="css/style.css">
 	<link rel="stylesheet" href="css/store.css">
+	<link rel="stylesheet" href="css/theme.css">
 </head>
 <body class="community-page">
 	<header class="site-header store-header">
-		<a class="logo serif" href="home.jsp">Vignette</a>
+		<a class="logo serif" href="home">Vignette</a>
 		<nav class="main-nav" aria-label="Navegação principal">
-			<a href="home.jsp#colecoes">Coleções</a>
+			<a href="home">Coleções</a>
 			<a class="active" href="comunidade.jsp">Comunidade</a>
 			<a href="adega.jsp">Adega</a>
 		</nav>
 		<div class="header-actions" style="display: flex; align-items: center; gap: 12px; flex: 0 0 auto;">
-			<a class="header-login" href="login.jsp">Entrar</a>
-			<a class="cart-button" href="home.jsp#colecoes" aria-label="Carrinho" title="Carrinho">
+			<% if (session.getAttribute("userEmail") != null) { %><form action="logout" method="post"><button class="header-login" type="submit">Sair</button></form><% } else { %><a class="header-login" href="login.jsp">Entrar</a><% } %>
+			<a class="cart-button" href="home#colecoes" aria-label="Carrinho" title="Carrinho">
 				<img src="img/Icon.png" alt="">
 			</a>
 		</div>
@@ -37,7 +38,7 @@
 			</div>
 			<div class="education-grid" id="artigos">
 				<article class="education-feature education-feature-main">
-					<img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1400&q=85" alt="Especialista servindo vinho em uma taça">
+					<img src="img/figma/community-serving.png" alt="Especialista servindo vinho em uma taça">
 					<div class="education-overlay">
 						<span class="article-category">Masterclass</span>
 						<h3 class="serif">Dominando o Servir: Como Abrir uma Garrafa</h3>
@@ -46,7 +47,7 @@
 					</div>
 				</article>
 				<article class="education-feature education-feature-small">
-					<img src="https://images.unsplash.com/photo-1516594915697-87eb3b1c14ea?auto=format&fit=crop&w=1000&q=85" alt="Taças de vinho para degustação">
+					<img src="img/figma/community-glasses.png" alt="Taças de vinho para degustação">
 					<div class="education-copy">
 						<span class="article-category">Taças</span>
 						<h3 class="serif">O Recipiente Importa: Um Guia para Taças de Vinho</h3>
@@ -54,7 +55,7 @@
 					</div>
 				</article>
 				<article class="education-feature education-feature-wide">
-					<img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=1300&q=85" alt="Barricas armazenadas em uma adega">
+					<img src="img/figma/community-cellar.png" alt="Barricas armazenadas em uma adega">
 					<div class="education-copy">
 						<h3 class="serif">Segredos da Adega: Armazenando sua Coleção</h3>
 						<p>Aprenda os controles atmosféricos essenciais e as filosofias de organização necessárias para proteger suas safras mais valiosas ao longo de décadas.</p>
@@ -81,7 +82,7 @@
 
 				<article class="event-row">
 					<div class="event-description">
-						<p class="event-date">08 de Novembro, 2026</p>
+						<p class="event-date">02 de Novembro, 2026</p>
 						<h3 class="serif">Tour pela Adega Histórica</h3>
 						<p class="event-location">Napa Valley, EUA</p>
 					</div>
@@ -92,12 +93,16 @@
 	</main>
 
 	<footer class="site-footer store-footer">
-		<a class="logo serif" href="home.jsp">Vignette</a>
+		<a class="logo serif" href="home">Vignette</a>
 		<nav class="footer-links" aria-label="Links institucionais">
-			<a href="comunidade.jsp">Nossa herança</a><a href="#eventos">Salas de Degustação</a>
+			<a href="comunidade.jsp">Nossa Herança</a><a href="#eventos">Salas de Degustação</a>
 			<a href="#eventos">Política de Envio</a><a href="#eventos">Privacidade</a><a href="#eventos">Termos</a>
 		</nav>
-		<small>© 2026 Vignette Vinicultura. Todos os direitos reservados.</small>
+		<div class="footer-social" aria-label="Redes sociais">
+			<span><img src="img/figma/footer-public.svg" alt=""></span>
+			<span><img src="img/figma/footer-share.svg" alt=""></span>
+		</div>
+		<small>© 2026 Vignette Viticulture. Todos os direitos reservados.</small>
 	</footer>
 </body>
 </html>

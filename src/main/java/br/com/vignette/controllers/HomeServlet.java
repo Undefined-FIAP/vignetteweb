@@ -24,7 +24,14 @@ public class HomeServlet extends HttpServlet {
             return;
         }
 
-        request.setAttribute("wines", wineService.listWines());
-        request.getRequestDispatcher("/home.jsp").forward(request, response);
+        try {
+            response.setHeader("Cache-Control", "no-store");
+            request.setAttribute("wines", wineService.listWines());
+            request.getRequestDispatcher("/home.jsp").forward(request, response);
+        } catch (IllegalStateException exception) {
+            getServletContext().log("Falha ao carregar catálogo", exception);
+            response.sendError(HttpServletResponse.SC_SERVICE_UNAVAILABLE,
+                    "O catálogo está temporariamente indisponível.");
+        }
     }
 }
