@@ -18,6 +18,11 @@ public class JdbcWineRepository implements WineRepository {
 
     @Override
     public List<Wine> findActive() {
+        try {
+            Class.forName("org.postgresql.Driver");
+        } catch (ClassNotFoundException exception) {
+            throw new IllegalStateException("Driver PostgreSQL não encontrado na aplicação.", exception);
+        }
         String host = AppConfig.required("DB_HOST");
         String port = AppConfig.required("DB_PORT");
         String database = AppConfig.required("DB_NAME");
