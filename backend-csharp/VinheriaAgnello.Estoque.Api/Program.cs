@@ -1,10 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 using VinheriaAgnello.Estoque.Api.Data;
+using VinheriaAgnello.Estoque.Api.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<EstoqueContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("Estoque")));
+builder.Services.AddScoped<ProdutoRepository>();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
